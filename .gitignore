@@ -1,0 +1,12 @@
+# Fish runtime state (contains machine-specific vars and possibly secrets)
+.config/fish/fish_variables
+
+# History
+.bash_history
+.config/fish/fish_history
+
+# Backups / editor leftovers
+*.bak
+*.bak.*
+*~
+.DS_Store
