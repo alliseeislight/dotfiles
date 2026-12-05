@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="dotfiles — fish, bash, kitty, foot, starship">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d14"/>
+      <stop offset="1" stop-color="#141b28"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6edf3"/>
+      <stop offset="0.55" stop-color="#8ab4f8"/>
+      <stop offset="1" stop-color="#c678dd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.35" r="0.62">
+      <stop offset="0" stop-color="#8ab4f8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8ab4f8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.88" cy="0.8" r="0.5">
+      <stop offset="0" stop-color="#c678dd" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#c678dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="url(#glow)"/>
+  <rect width="1200" height="340" fill="url(#glow2)"/>
+
+  <rect x="36" y="28" width="1128" height="284" rx="18" fill="#0d121b" stroke="#232c3a" stroke-width="1.5"/>
+
+  <g fill="#ff6b81"><circle cx="68" cy="60" r="7"/></g>
+  <g fill="#e5c07b"><circle cx="92" cy="60" r="7"/></g>
+  <g fill="#98c379"><circle cx="116" cy="60" r="7"/></g>
+
+  <text x="66" y="142" font-family="'JetBrains Mono','Fira Code','SFMono-Regular',ui-monospace,monospace" font-size="58" font-weight="700" fill="url(#title)">dotfiles</text>
+  <text x="70" y="176" font-family="'JetBrains Mono','Fira Code',ui-monospace,monospace" font-size="20" fill="#8b98a9">fish + bash &amp; kitty / foot terminal configuration</text>
+
+  <g font-family="'JetBrains Mono','Fira Code',ui-monospace,monospace" font-size="15">
+    <rect x="66" y="198" width="70" height="30" rx="15" fill="#172033" stroke="#2b3a55"/>
+    <text x="101" y="218" text-anchor="middle" fill="#8ab4f8">fish</text>
+
+    <rect x="146" y="198" width="70" height="30" rx="15" fill="#172033" stroke="#2b3a55"/>
+    <text x="181" y="218" text-anchor="middle" fill="#98c379">bash</text>
+
+    <rect x="226" y="198" width="78" height="30" rx="15" fill="#172033" stroke="#2b3a55"/>
+    <text x="265" y="218" text-anchor="middle" fill="#e5c07b">kitty</text>
+
+    <rect x="314" y="198" width="70" height="30" rx="15" fill="#172033" stroke="#2b3a55"/>
+    <text x="349" y="218" text-anchor="middle" fill="#e06c75">foot</text>
+
+    <rect x="394" y="198" width="108" height="30" rx="15" fill="#172033" stroke="#2b3a55"/>
+    <text x="448" y="218" text-anchor="middle" fill="#c678dd">starship</text>
+  </g>
+
+  <g font-family="'JetBrains Mono','Fira Code',ui-monospace,monospace" font-size="17">
+    <text x="66" y="268" fill="#98c379">❯</text>
+    <text x="90" y="268" fill="#c9d1d9">git clone https://github.com/alliseeislight/dotfiles.git ~/dotfiles</text>
+    <text x="66" y="294" fill="#98c379">❯</text>
+    <text x="90" y="294" fill="#c9d1d9">cd ~/dotfiles &amp;&amp; ./install.sh</text>
+    <text x="400" y="294" fill="#4b5263"># symlinks into $HOME</text>
+  </g>
+</svg>
