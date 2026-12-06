@@ -1,46 +1,73 @@
 #!/usr/bin/env bash
-# Symlink the tracked dotfiles into $HOME, backing up anything real that is in
-# the way. Safe to re-run.
+# Install the Glasswing configs from this repo.
+#
+# Every existing config is copied to ~/.config-backup-<date> first, then the
+# repo directories are symlinked into ~/.config so edits stay in the repo.
+# Safe to re-run.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 home="${HOME:?HOME is not set}"
+stamp="$(date +%Y%m%d-%H%M%S)"
+backup="$home/.config-backup-$stamp"
 
-files=(
-  .bashrc
-  .bash_profile
-  .profile
-  .gitconfig
-  .config/fish/config.fish
-  .config/fish/conf.d/uv.env.fish
-  .config/fish/functions/emptytrash.fish
-  .config/fish/functions/fish_greeting.fish
-  .config/fish/functions/mixmeta.fish
-  .config/fish/functions/rw.fish
-  .config/fish/completions/grok.fish
-  .config/kitty/kitty.conf
-  .config/kitty/colors.conf
-  .config/foot/foot.ini
-  .local/bin/env
-  .local/bin/env.fish
-)
+config_dir="$home/.config"
+mkdir -p "$config_dir"
 
-for rel in "${files[@]}"; do
-  src="$repo/$rel"
-  dest="$home/$rel"
-
-  mkdir -p "$(dirname "$dest")"
-
-  if [[ -L "$dest" ]]; then
-    rm "$dest"
-  elif [[ -e "$dest" ]]; then
-    mv "$dest" "$dest.pre-dotfiles"
-    echo "backed up  $dest -> $dest.pre-dotfiles"
+# --- 1. Back up anything that is in the way -------------------------------
+backed_up=()
+for name in hypr waybar swaync glass fish kitty foot; do
+  dest="$config_dir/$name"
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    mkdir -p "$backup"
+    cp -a "$dest" "$backup/$name"
+    backed_up+=("$dest")
   fi
-
-  ln -s "$src" "$dest"
-  echo "linked     $dest"
+done
+for name in .bashrc .bash_profile .profile .gitconfig; do
+  src="$home/$name"
+  if [ -e "$src" ] || [ -L "$src" ]; then
+    mkdir -p "$backup"
+    cp -a "$src" "$backup/$name"
+  fi
 done
 
+# --- 2. Link the repo into place ------------------------------------------
+link_dir() {
+  local name="$1"
+  local src="$repo/$name"
+  local dest="$config_dir/$name"
+  [ -d "$src" ] || return 0
+  rm -rf "$dest"
+  ln -s "$src" "$dest"
+  echo "linked  $dest -> $src"
+}
+
+link_file() {
+  local rel="$1"
+  local src="$repo/$rel"
+  local dest="$home/$rel"
+  [ -f "$src" ] || return 0
+  mkdir -p "$(dirname "$dest")"
+  rm -f "$dest"
+  ln -s "$src" "$dest"
+  echo "linked  $dest -> $src"
+}
+
+for name in hypr waybar swaync glass fish kitty foot; do
+  link_dir "$name"
+done
+for name in .bashrc .bash_profile .profile; do
+  link_file "$name"
+done
+link_file bin/env
+link_file bin/env.fish
+
+# --- 3. Theme directory ----------------------------------------------------
+mkdir -p "$repo/glass/themes"
+
 echo
-echo "Done. Open a new shell to load the config."
+if [ "${#backed_up[@]}" -gt 0 ]; then
+  echo "Backed up your previous configs to: $backup"
+fi
+echo "Done. Log out and back in (or restart Hyprland) to load the shell."

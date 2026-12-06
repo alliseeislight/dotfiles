@@ -1,12 +1,46 @@
-# Fish runtime state (contains machine-specific vars and possibly secrets)
-.config/fish/fish_variables
+# Build output
+target/
+node_modules/
+dist/
+build/
 
-# History
-.bash_history
-.config/fish/fish_history
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 
-# Backups / editor leftovers
+# Backups and editor leftovers
 *.bak
 *.bak.*
+*.glassbak*
+*.widgetbak*
+*.backup
+*.backup.*
+*.backup-*
+*.pre-*
+*.before-*
+*.orig
+*.rej
 *~
 .DS_Store
+Thumbs.db
+
+# Runtime / machine-local state
+*.log
+*.tmp
+*.swp
+runtime.json
+files.json
+files.json.*
+widget-note.txt
+hidden-app-backups/
+fish_variables
+.bash_history
+fish_history
+
+# Wallpapers and photos are not versioned here
+wallpapers/
+Pictures/
+photos/
+*.mp4
