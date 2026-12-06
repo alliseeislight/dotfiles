@@ -60,8 +60,15 @@ done
 for name in .bashrc .bash_profile .profile; do
   link_file "$name"
 done
-link_file bin/env
-link_file bin/env.fish
+# The shell profiles source ~/.local/bin/env, so install the helpers there.
+mkdir -p "$home/.local/bin"
+for name in env env.fish; do
+  src="$repo/bin/$name"
+  [ -f "$src" ] || continue
+  rm -f "$home/.local/bin/$name"
+  ln -s "$src" "$home/.local/bin/$name"
+  echo "linked  $home/.local/bin/$name -> $src"
+done
 
 # --- 3. Theme directory ----------------------------------------------------
 mkdir -p "$repo/glass/themes"
