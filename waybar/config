@@ -1,0 +1,178 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 0,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "pulseaudio",
+        "bluetooth",
+        "battery",
+        "temperature"
+    ],
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-active": "{icon}",
+        "on-click": "activate"
+    },
+    "custom/date": {
+        "format": "{}",
+        "exec": "date '+%a %-d %b'",
+        "interval": 60,
+        "tooltip": false
+    },
+    "custom/dynamic_pill": {
+        "return-type": "json",
+        "format": "{}",
+        "exec": "bash ~/.config/hypr/scripts/tools/start_dyn",
+        "escape": true,
+        "on-click": "swaync-client -t -sw",
+        "on-click-middle": "python3 ~/.config/hypr/scripts/tools/dynamic --toggle",
+        "on-click-right": "$HOME/.config/hypr/scripts/popouts/popup.sh volume",
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "smooth-scrolling-threshold": 1
+    },
+    "clock": {
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh calendar",
+        "format": "{:%a %d %b  %I:%M %p}",
+        "interval": 30,
+        "max-length": 25,
+        "tooltip": false
+    },
+    "custom/arch": {
+        "format": "",
+        "tooltip": false
+    },
+    "custom/recorder": {
+        "exec": "$HOME/.config/waybar/record-toggle.sh",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 1,
+        "on-click": "bash $HOME/.config/waybar/record-toggle.sh toggle",
+        "tooltip": true
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh bluetooth",
+        "format-on": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected-battery": "󰂱"
+    },
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format": "{essid} ({signalStrength}%)",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh wifi",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 5
+    },
+    "pulseaudio": {
+        "on-click-right": "$HOME/.config/hypr/scripts/popouts/popup.sh volume",
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh volume",
+        "scroll-step": 5,
+        "format": "{icon}",
+        "format-bluetooth": "{icon}",
+        "format-bluetooth-muted": "󰝟",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "tooltip-format": "{desc}  {volume}%"
+    },
+    "temperature": {
+        "critical-threshold": 95,
+        "format-critical": "󰸁",
+        "format": "󰔏",
+        "tooltip-format": "{temperatureC}°C"
+    },
+    "cpu": {
+        "interval": 2,
+        "format": "󰍛 {usage}%",
+        "tooltip": true
+    },
+    "memory": {
+        "interval": 5,
+        "format": "󰘚 {percentage}%",
+        "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB"
+    },
+    "disk": {
+        "interval": 30,
+        "path": "/",
+        "format": "󰋊 {percentage_used}%",
+        "tooltip-format": "Disk: {used} / {total} used"
+    },
+    "battery": {
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh battery",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "tooltip-format": "{capacity}%  {timeTo}",
+        "format-icons": [
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+    "custom/settings": {
+        "format": "",
+        "tooltip": "Glasswing Settings",
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh settings"
+    },
+    "custom/search": {
+        "format": "",
+        "tooltip": "Search — Lucent",
+        "on-click": "lucent toggle"
+    },
+    "custom/media": {
+        "format": "",
+        "tooltip": "Music and media controls",
+        "on-click": "$HOME/.config/hypr/scripts/popouts/popup.sh media"
+    },
+    "custom/dnd": {
+        "exec": "$HOME/.local/bin/waybar-dnd",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 2,
+        "on-click": "swaync-client -d",
+        "tooltip": true
+    }
+}
